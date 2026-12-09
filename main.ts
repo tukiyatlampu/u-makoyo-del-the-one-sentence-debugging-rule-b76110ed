@@ -1,3 +1,6 @@
+// Debugging rule: a retry that turns a timeout green is not proof the fault is gone.
+// Freeze attempt 1's error, elapsed time, and request ID before attempt 2 runs.
+// Diff that frozen evidence against the success to expose the hidden 30-second cost.
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -14,6 +17,9 @@ if (entry.length < 1 || entry.length > 200) {
 }
 if (entry.includes("\n") || entry.includes("\r")) {
   fail("entry must be one line");
+}
+if (entry !== entry.trim() || entry.includes("  ")) {
+  fail("entry must not have leading, trailing, or double spaces");
 }
 if (!/^[\x20-\x7E]+$/.test(entry)) {
   fail("entry must be printable ASCII");
