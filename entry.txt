@@ -1,0 +1,1 @@
+When a retry turns a timeout green, freeze attempt 1's error, elapsed time, and request ID before attempt 2; diff it with success, because the green hid a fault that cost the caller 30 seconds.
